@@ -1,0 +1,6 @@
+{
+  "appId": "com.elteunom.app",
+  "appName": "EcoTrack",
+  "webDir": "dist/EcoTrack/browser",
+  "bundledWebRuntime": false
+}

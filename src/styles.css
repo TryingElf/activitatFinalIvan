@@ -1,1 +1,435 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+:root {
+  /* Neo-Brutalist Eco Palette */
+  --bg-color: #fdfaf3; /* Warm off-white */
+  --text-main: #111111;
+  
+  --eco-green: #90ff33;
+  --eco-blue: #33b5ff;
+  --eco-orange: #ff6b33;
+  --eco-yellow: #ffee33;
+  --eco-purple: #c780ff;
+  
+  --border-thick: 3px solid #111111;
+  --border-thin: 2px solid #111111;
+  --shadow-main: 5px 5px 0px #111111;
+  --shadow-hover: 2px 2px 0px #111111;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+/* Dashboard Layout */
+.dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: var(--border-thick);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  background-color: var(--eco-green);
+  width: 50px;
+  height: 50px;
+  border: var(--border-thick);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-main);
+}
+
+.logo svg {
+  width: 24px;
+  height: 24px;
+  color: var(--text-main);
+  stroke-width: 3px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.status-indicator {
+  background-color: var(--eco-yellow);
+  border: var(--border-thick);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-main);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  background-color: #fff;
+  color: var(--text-main);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-main);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:active, .btn:hover {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-primary {
+  background-color: var(--eco-blue);
+}
+
+.btn-primary:disabled {
+  background-color: #e0e0e0;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--shadow-main);
+}
+
+.btn-secondary {
+  background-color: #fff;
+}
+
+/* Filter Toggle - Brutalist Checkbox style */
+.filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  background: #fff;
+  border: var(--border-thick);
+  padding: 0.5rem 1rem;
+  box-shadow: var(--shadow-main);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.filter-toggle:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-hover);
+}
+
+.toggle-track {
+  width: 24px;
+  height: 24px;
+  border: var(--border-thick);
+  background-color: #fff;
+  position: relative;
+}
+
+.toggle-thumb {
+  display: none;
+}
+
+.filter-toggle.active .toggle-track {
+  background-color: var(--eco-green);
+}
+
+.filter-toggle.active .toggle-track::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+}
+
+/* Grid Layout */
+.residus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Cards */
+.residu-card {
+  background-color: #fff;
+  border: var(--border-thick);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-main);
+  position: relative;
+}
+
+.residu-card.processat {
+  background-color: #f0f0f0;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border: var(--border-thick);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  box-shadow: 2px 2px 0px #111;
+}
+
+.badge-perillós {
+  background-color: var(--eco-orange);
+}
+
+.badge-reciclab {
+  background-color: var(--eco-green);
+}
+
+.badge-especial {
+  background-color: var(--eco-purple);
+}
+
+.status-badge {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  border-bottom: 2px solid var(--text-main);
+}
+
+.status-badge.status-processat {
+  color: #666;
+  border-bottom-color: #666;
+}
+
+.residu-nom {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.residu-details {
+  border-top: var(--border-thin);
+  border-bottom: var(--border-thin);
+  padding: 1rem 0;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail .label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.detail .value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn-action {
+  background: #fff;
+  border: var(--border-thick);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 3px 3px 0px #111;
+}
+
+.btn-action:hover, .btn-action:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #111;
+}
+
+.btn-action.success {
+  background-color: var(--eco-green);
+}
+
+.btn-action.danger {
+  background-color: var(--eco-orange);
+}
+
+.btn-action svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 3px;
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  background-color: var(--eco-yellow);
+  border: var(--border-thick);
+  padding: 3rem;
+  text-align: center;
+  box-shadow: var(--shadow-main);
+}
+
+.empty-state svg {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+/* Modal / Form */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal-content {
+  background-color: #fff;
+  border: var(--border-thick);
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  box-shadow: 8px 8px 0px #111;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  border-bottom: var(--border-thick);
+  padding-bottom: 1rem;
+}
+
+.modal-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  border: var(--border-thick);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 1rem;
+  background-color: var(--bg-color);
+  box-shadow: 3px 3px 0px #111;
+}
+
+input:focus, select:focus {
+  outline: none;
+  background-color: #fff;
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: var(--border-thick);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
