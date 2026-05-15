@@ -1,110 +1,314 @@
-<main class="dashboard">
-  <header class="header">
-    <div class="brand">
-      <div class="logo">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="icon">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
-        </svg>
+<div class="app-shell">
+
+  <!-- ══════════════════════════════════
+       TOP APP BAR
+  ══════════════════════════════════ -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+            <path d="m14 16-3 3 3 3"/>
+            <path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+            <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+            <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+          </svg>
+        </div>
+        <span class="brand-name">EcoTrack</span>
       </div>
-      <h1>EcoTrack</h1>
-    </div>
-    <div class="status-indicator">
-      <span class="status-dot"></span>
-      <span class="status-text">Sistema actiu</span>
+      <div class="top-bar-right">
+        <div class="conn-badge">
+          <span class="conn-dot"></span>
+          <span class="conn-text">En línia</span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <div class="controls">
-    <button class="btn btn-primary" (click)="toggleForm()">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-      </svg>
-      Nou Registre
-    </button>
-    <div class="filter-toggle" (click)="toggleFilter()" [class.active]="showOnlyPendents()">
-      <span class="toggle-track"></span>
-      <span class="toggle-thumb"></span>
-      <span class="toggle-label">Només Pendents</span>
-    </div>
-  </div>
+  <!-- ══════════════════════════════════
+       MAIN SCROLLABLE CONTENT
+  ══════════════════════════════════ -->
+  <main class="main-scroll">
 
+    <!-- Stats Strip -->
+    <section class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-icon stat-icon--green">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 6h18M3 12h18M3 18h7"/>
+            <circle cx="17" cy="18" r="3"/>
+            <path d="m19.5 15.5-5 5"/>
+          </svg>
+        </div>
+        <div class="stat-text">
+          <span class="stat-value">{{ totalPes() | number:'1.1-1' }}<span class="stat-unit">kg</span></span>
+          <span class="stat-label">Total registrat</span>
+        </div>
+      </div>
+      <div class="stat-separator"></div>
+      <div class="stat-item">
+        <div class="stat-icon stat-icon--amber">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="stat-text">
+          <span class="stat-value">{{ pendentsCount() }}</span>
+          <span class="stat-label">Pendents</span>
+        </div>
+      </div>
+      <div class="stat-separator"></div>
+      <div class="stat-item">
+        <div class="stat-icon stat-icon--emerald">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+        </div>
+        <div class="stat-text">
+          <span class="stat-value">{{ processatsCount() }}</span>
+          <span class="stat-label">Processats</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section Header + Filter -->
+    <div class="section-header">
+      <h2 class="section-title">Registres</h2>
+      <div class="filter-pills">
+        <button
+          class="pill-btn"
+          [class.pill-active]="!showOnlyPendents()"
+          (click)="showOnlyPendents() && toggleFilter()"
+          id="filter-all">
+          Tots
+        </button>
+        <button
+          class="pill-btn"
+          [class.pill-active]="showOnlyPendents()"
+          (click)="!showOnlyPendents() && toggleFilter()"
+          id="filter-pending">
+          Pendents
+        </button>
+      </div>
+    </div>
+
+    <!-- Waste Cards -->
+    <div class="cards-container">
+      @for (residu of residus(); track residu.id) {
+        <article class="residu-card" [class.card-processed]="residu.estat === 'Processat'">
+
+          <div class="card-header">
+            <div class="chip-group">
+              <span
+                class="type-chip"
+                [class.chip-perillos]="residu.tipus === 'Perillós'"
+                [class.chip-reciclable]="residu.tipus === 'Reciclable'"
+                [class.chip-especial]="residu.tipus === 'Especial'">
+                <span class="chip-icon">
+                  @if (residu.tipus === 'Perillós') {<span>⚠</span>}
+                  @if (residu.tipus === 'Reciclable') {<span>♻</span>}
+                  @if (residu.tipus === 'Especial') {<span>◈</span>}
+                </span>
+                {{ residu.tipus }}
+              </span>
+            </div>
+            <span
+              class="status-chip"
+              [class.status-pendent]="residu.estat === 'Pendent'"
+              [class.status-processat]="residu.estat === 'Processat'">
+              <span class="status-dot"></span>
+              {{ residu.estat }}
+            </span>
+          </div>
+
+          <h3 class="card-title">{{ residu.nom }}</h3>
+
+          <div class="card-meta">
+            <div class="meta-pill">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 18h12M6 6h12M9 6v12M15 6v12M3 12h1M20 12h1"/>
+              </svg>
+              <span>{{ residu.pes }} kg</span>
+            </div>
+            <div class="meta-pill">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>{{ residu.data | date:'dd MMM yyyy' }}</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            @if (residu.estat === 'Pendent') {
+              <button class="action-btn btn-process" (click)="markAsProcessed(residu.id)" title="Marcar com processat" [id]="'process-' + residu.id">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Processar</span>
+              </button>
+            }
+            <button class="action-btn btn-delete" (click)="deleteResidu(residu.id)" title="Eliminar registre" [id]="'delete-' + residu.id">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+              </svg>
+            </button>
+          </div>
+
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <div class="empty-illustration">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="52" fill="rgba(46,204,113,0.05)" stroke="rgba(46,204,113,0.12)" stroke-width="1"/>
+              <circle cx="60" cy="60" r="36" fill="rgba(46,204,113,0.04)" stroke="rgba(46,204,113,0.08)" stroke-width="1"/>
+              <path d="M40 60 C40 49 49 40 60 40 C71 40 80 49 80 60" stroke="#2ECC71" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M60 40 L56 45 M60 40 L65 44" stroke="#2ECC71" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M80 60 C80 71 71 80 60 80 C49 80 40 71 40 60" stroke="#00D68F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M40 60 L44 55 M40 60 L45 65" stroke="#00D68F" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="7" fill="rgba(46,204,113,0.15)" stroke="#2ECC71" stroke-width="2"/>
+            </svg>
+          </div>
+          <h3 class="empty-title">Cap residu registrat</h3>
+          <p class="empty-desc">Comença afegint el primer registre de residus industrials.</p>
+          <button class="empty-cta" (click)="toggleForm()" id="empty-add-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Afegir primer registre
+          </button>
+        </div>
+      }
+    </div>
+
+  </main>
+
+  <!-- ══════════════════════════════════
+       FLOATING ACTION BUTTON
+  ══════════════════════════════════ -->
+  <button class="fab" (click)="toggleForm()" [class.fab-open]="isFormOpen()" id="fab-add" aria-label="Afegir residu">
+    <svg class="fab-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+    <svg class="fab-icon fab-close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+
+  <!-- ══════════════════════════════════
+       BOTTOM NAVIGATION
+  ══════════════════════════════════ -->
+  <nav class="bottom-nav" aria-label="Navegació principal">
+    <button class="nav-btn nav-active" id="nav-dashboard" aria-label="Dashboard">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Inici</span>
+    </button>
+    <button class="nav-btn" id="nav-stats" aria-label="Estadístiques">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="20" x2="18" y2="10"/>
+        <line x1="12" y1="20" x2="12" y2="4"/>
+        <line x1="6" y1="20" x2="6" y2="14"/>
+      </svg>
+      <span>Estadístiques</span>
+    </button>
+    <button class="nav-btn" id="nav-settings" aria-label="Ajustos">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Ajustos</span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════
+       ADD WASTE MODAL (BOTTOM SHEET)
+  ══════════════════════════════════ -->
   @if (isFormOpen()) {
     <div class="modal-overlay" (click)="toggleForm()">
-      <div class="modal-content form-card" (click)="$event.stopPropagation()">
-        <div class="modal-header">
-          <h2>Afegir Residu</h2>
-          <button class="close-btn" (click)="toggleForm()">&times;</button>
+      <div class="modal-sheet" (click)="$event.stopPropagation()">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title">Nou Registre</h2>
+          <button class="sheet-close" (click)="toggleForm()" id="modal-close" aria-label="Tancar">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
         </div>
-        <form (ngSubmit)="submitForm($event)">
-          <div class="form-group">
-            <label for="nom">Nom del residu</label>
-            <input type="text" id="nom" name="nom" required [ngModel]="newResidu().nom" (ngModelChange)="newResidu.update(v => ({...v, nom: $event}))" placeholder="Ex: Bateria de liti">
+
+        <form class="waste-form" (ngSubmit)="submitForm($event)">
+
+          <div class="input-group">
+            <label for="nom" class="input-label">Nom del residu</label>
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              required
+              class="input-field"
+              placeholder="Ex: Bateria de liti, Olis minerals…"
+              [ngModel]="newResidu().nom"
+              (ngModelChange)="newResidu.update(v => ({...v, nom: $event}))">
           </div>
-          
-          <div class="form-row">
-            <div class="form-group">
-              <label for="tipus">Tipus</label>
-              <select id="tipus" name="tipus" [ngModel]="newResidu().tipus" (ngModelChange)="newResidu.update(v => ({...v, tipus: $event}))">
-                <option value="Perillós">Perillós</option>
-                <option value="Reciclable">Reciclable</option>
-                <option value="Especial">Especial</option>
+
+          <div class="input-row">
+            <div class="input-group">
+              <label for="tipus" class="input-label">Tipus</label>
+              <select
+                id="tipus"
+                name="tipus"
+                class="input-field select-field"
+                [ngModel]="newResidu().tipus"
+                (ngModelChange)="newResidu.update(v => ({...v, tipus: $event}))">
+                <option value="Perillós">⚠ Perillós</option>
+                <option value="Reciclable">♻ Reciclable</option>
+                <option value="Especial">◈ Especial</option>
               </select>
             </div>
-            
-            <div class="form-group">
-              <label for="pes">Pes (kg)</label>
-              <input type="number" id="pes" name="pes" required min="0.1" step="0.1" [ngModel]="newResidu().pes" (ngModelChange)="newResidu.update(v => ({...v, pes: $event}))">
+            <div class="input-group">
+              <label for="pes" class="input-label">Pes (kg)</label>
+              <input
+                type="number"
+                id="pes"
+                name="pes"
+                required
+                class="input-field"
+                min="0.1"
+                step="0.1"
+                placeholder="0.0"
+                [ngModel]="newResidu().pes"
+                (ngModelChange)="newResidu.update(v => ({...v, pes: $event}))">
             </div>
           </div>
-          
+
           <div class="form-actions">
-            <button type="button" class="btn btn-secondary" (click)="toggleForm()">Cancel·lar</button>
-            <button type="submit" class="btn btn-primary" [disabled]="!newResidu().nom || newResidu().pes <= 0">Guardar Registre</button>
+            <button type="button" class="btn-ghost" (click)="toggleForm()" id="form-cancel">Cancel·lar</button>
+            <button
+              type="submit"
+              class="btn-primary-submit"
+              id="form-submit"
+              [disabled]="!newResidu().nom || newResidu().pes <= 0">
+              Guardar Registre
+            </button>
           </div>
+
         </form>
       </div>
     </div>
   }
 
-  <div class="residus-grid">
-    @for (residu of residus(); track residu.id) {
-      <div class="residu-card" [class.processat]="residu.estat === 'Processat'">
-        <div class="card-header">
-          <span class="badge" [class]="'badge-' + residu.tipus.toLowerCase() | slice:0:8">{{ residu.tipus }}</span>
-          <span class="status-badge" [class.status-processat]="residu.estat === 'Processat'">{{ residu.estat }}</span>
-        </div>
-        
-        <h3 class="residu-nom">{{ residu.nom }}</h3>
-        
-        <div class="residu-details">
-          <div class="detail">
-            <span class="label">Pes</span>
-            <span class="value">{{ residu.pes }} kg</span>
-          </div>
-          <div class="detail">
-            <span class="label">Data</span>
-            <span class="value">{{ residu.data | date:'dd/MM/yyyy' }}</span>
-          </div>
-        </div>
-        
-        <div class="card-actions">
-          @if (residu.estat === 'Pendent') {
-            <button class="btn-action success" (click)="markAsProcessed(residu.id)" title="Marcar com processat">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-            </button>
-          }
-          <button class="btn-action danger" (click)="deleteResidu(residu.id)" title="Eliminar registre">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" /></svg>
-          </button>
-        </div>
-      </div>
-    } @empty {
-      <div class="empty-state">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
-        </svg>
-        <p>No hi ha residus per mostrar.</p>
-      </div>
-    }
-  </div>
-</main>
+</div>

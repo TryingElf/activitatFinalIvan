@@ -13,11 +13,9 @@ import { ResidusService, EstatResidu, TipusResidu, Residu } from './residus-serv
 export class App {
   residusService = inject(ResidusService);
 
-  // State
   showOnlyPendents = signal(false);
   isFormOpen = signal(false);
 
-  // Computed data
   residus = computed(() => {
     if (this.showOnlyPendents()) {
       return this.residusService.getResidusPendents()();
@@ -25,7 +23,18 @@ export class App {
     return this.residusService.getResidusTots()();
   });
 
-  // Form State
+  totalPes = computed(() =>
+    this.residusService.getResidusTots()().reduce((sum, r) => sum + r.pes, 0)
+  );
+
+  pendentsCount = computed(() =>
+    this.residusService.getResidusPendents()().length
+  );
+
+  processatsCount = computed(() =>
+    this.residusService.getResidusTots()().filter(r => r.estat === 'Processat').length
+  );
+
   newResidu = signal<Omit<Residu, 'id'>>({
     nom: '',
     tipus: 'Perillós',
@@ -62,7 +71,7 @@ export class App {
 
     this.residusService.afegirResidu({
       ...residu,
-      data: new Date() // Set current date on submit
+      data: new Date()
     });
     this.toggleForm();
   }
